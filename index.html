@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Practice counting high card points: deal a random bridge hand and check your HCP count." />
+  <title>Count the High Card Points</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="table">
+    <header class="masthead">
+      <h1>Count the High Card Points</h1>
+      <p class="subtitle">Deal a hand, count the honors, check yourself.</p>
+    </header>
+
+    <section class="hand" id="hand" aria-label="Your 13-card hand">
+      <!-- suit rows injected by app.js -->
+    </section>
+
+    <section class="controls">
+      <form id="guess-form" autocomplete="off">
+        <label for="guess">High card points</label>
+        <input
+          type="number"
+          id="guess"
+          name="guess"
+          min="0"
+          max="37"
+          inputmode="numeric"
+          placeholder="?"
+          aria-label="Enter your high card point count"
+        />
+        <button type="submit" id="check-btn">Check</button>
+        <button type="button" id="next-btn" class="secondary" hidden>Next hand</button>
+      </form>
+
+      <p id="result" class="result" role="status" aria-live="polite"></p>
+      <p id="breakdown" class="breakdown" aria-live="polite"></p>
+    </section>
+
+    <footer class="stats" id="stats">
+      <span class="stat"><strong id="stat-streak">0</strong><span>streak</span></span>
+      <span class="stat"><strong id="stat-best">0</strong><span>best</span></span>
+      <span class="stat"><strong id="stat-accuracy">&mdash;</strong><span>accuracy</span></span>
+      <span class="stat"><strong id="stat-hands">0</strong><span>hands</span></span>
+    </footer>
+
+    <p class="hint">Press <kbd>Enter</kbd> to check, then <kbd>Enter</kbd> again for a new hand.</p>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
